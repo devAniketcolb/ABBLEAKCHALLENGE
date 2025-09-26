@@ -1,0 +1,188 @@
+/* --- FONT IMPORT --- */
+@import url('https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&family=Orbitron:wght@700&display=swap');
+
+/* --- THEME & COLOR PALETTE --- */
+:root {
+  --font-body: 'Roboto Mono', monospace;
+  --font-display: 'Orbitron', sans-serif;
+  --color-accent: #00bfff;     /* Deep Sky Blue */
+  --color-text: #cccccc;
+  --color-text-dark: #777;
+  --color-bg: #0d1117;
+  --color-panel: #161b22;
+  --color-border: #30363d;
+  --color-success: #2ea043;
+  --color-error: #f85149;
+  --color-warn: #f0a32e;
+}
+
+/* --- GLOBAL & BODY STYLES --- */
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 2rem;
+  background-image: radial-gradient(var(--color-border) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* --- MAIN CONTAINER --- */
+.terminal-container {
+  width: 100%;
+  max-width: 1100px;
+  background-color: var(--color-panel);
+  border: 1px solid var(--color-border);
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+  animation: fadeIn 1s ease-out;
+}
+
+/* --- HEADER --- */
+.terminal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #0d1117;
+  padding: 0.75rem 1.5rem;
+  border-bottom: 1px solid var(--color-border);
+}
+.header-title {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  color: var(--color-text);
+  letter-spacing: 2px;
+}
+.header-lights { display: flex; gap: 0.5rem; }
+.header-lights .light {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: var(--color-border);
+}
+.light.red { background-color: #581a1a; }
+.light.yellow { background-color: #5e481c; }
+.light.green.active {
+  background-color: var(--color-success);
+  box-shadow: 0 0 5px var(--color-success);
+}
+
+/* --- BODY LAYOUT (2 Columns) --- */
+.terminal-body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+}
+.column-left {
+  padding: 1.5rem;
+  border-right: 2px solid var(--color-border);
+}
+.column-right {
+  padding: 3rem;
+}
+
+/* --- SECTION STYLING --- */
+.section { margin-bottom: 2rem; }
+.section:last-child { margin-bottom: 0; }
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  color: var(--color-accent);
+  margin: 0 0 1rem 0;
+  position: relative;
+  padding-left: 1.5rem;
+}
+.section-title::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1rem;
+  height: 2px;
+  background-color: var(--color-accent);
+}
+
+.section p, .section li {
+  font-size: 0.95rem;
+  line-height: 1.8;
+  color: var(--color-text);
+}
+.section strong { color: #fff; font-weight: 700; }
+.section ul { list-style: none; padding: 0; margin: 0; }
+.section li {
+  margin-bottom: 0.75rem;
+  padding-left: 1.5rem;
+  position: relative;
+}
+.section li::before {
+  content: '>';
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--color-accent);
+}
+
+/* --- FORM & SUBMISSION --- */
+.form-group label {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--color-text-dark);
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+.form-group input {
+  width: 100%;
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  color: #fff;
+  padding: 0.75rem 1rem;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  transition: all 0.2s ease;
+}
+.form-group input:focus {
+  outline: none;
+  border-color: var(--color-accent);
+  box-shadow: 0 0 10px rgba(0, 191, 255, 0.3);
+}
+
+.submit-btn {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  background-color: var(--color-accent);
+  border: 1px solid var(--color-accent);
+  color: #000;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.submit-btn:hover:not(:disabled) {
+  background-color: #fff;
+  color: #000;
+  border-color: #fff;
+}
+.submit-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background-color: var(--color-border);
+  border-color: var(--color-border);
+}
+
+.status-message {
+  margin-top: 1.5rem;
+  text-align: center;
+  font-size: 0.9rem;
+}
+.status-message.success { color: var(--color-success); }
+.status-message.error { color: var(--color-error); }
+
+/* --- ANIMATIONS --- */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
